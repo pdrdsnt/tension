@@ -5,7 +5,7 @@ use crate::{
     receiver_funnel::ReceiverFunnel,
 };
 
-pub trait Node<B: Behaviour>: Communicator {
+pub trait Tension<B: Behaviour>: Communicator {
     fn task(&self) -> B;
     fn start(&self) -> tokio::task::JoinHandle<()> {
         let (funnel, mut tx) = ReceiverFunnel::<Self::In, BroadcastStream<Self::In>>::start();
